@@ -1,0 +1,1795 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#f3f3ef">
+    <title>Monday Sheet — ranked store actions before the week starts</title>
+    <meta name="description" content="Walk the store, log the problem inventory, get a ranked Monday action sheet: clear, move, stop buying, protect. No POS required.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+    :root {
+        --paper: #f3f3ef;
+        --sheet: #ffffff;
+        --ink: #17191b;
+        --ink-mid: #54585c;
+        --ink-soft: #8a8e91;
+        --rule: #dddbd3;
+        --rule-strong: #b9b6ac;
+        --carbon: #2336b4;
+        --carbon-soft: #eceefb;
+        --red: #bd3322;
+        --red-soft: #faecea;
+        --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        --sans: 'Archivo', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        -webkit-tap-highlight-color: transparent
+    }
+
+    html {
+        background: var(--paper)
+    }
+
+    body {
+        min-height: 100vh;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 15px;
+        line-height: 1.45;
+        -webkit-font-smoothing: antialiased
+    }
+
+    button, input, textarea, select {
+        font: inherit;
+        color: inherit
+    }
+
+    button {
+        border: 0;
+        background: none;
+        cursor: pointer
+    }
+
+    textarea, input, select {
+        outline: 0
+    }
+
+    input, select, textarea {
+        border: 0;
+        background: transparent
+    }/* ---------- header ---------- */
+    .top {
+        border-bottom: 2px solid var(--ink);
+        background: var(--paper);
+        position: sticky;
+        top: 0;
+        z-index: 20
+    }
+
+    .top-in {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 14px clamp(16px, 4vw, 40px);
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px
+    }
+
+    .wordmark {
+        font-variation-settings: 'wdth' 72, 'wght' 850;
+        font-size: 20px;
+        letter-spacing: .02em;
+        text-transform: uppercase
+    }
+
+    .wordmark em {
+        font-style: normal;
+        color: var(--carbon)
+    }
+
+    .top-note {
+        font-family: var(--mono);
+        font-size: 10.5px;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        color: var(--ink-mid)
+    }
+
+    @media (max-width: 560px) {
+        .top-note {
+            display: none
+        }
+    }
+
+    .wrap {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: clamp(24px, 4vw, 44px) clamp(16px, 4vw, 40px) 80px
+    }
+
+    .lede {
+        max-width: 660px;
+        margin-bottom: clamp(24px, 4vw, 38px)
+    }
+
+    .lede h1 {
+        font-variation-settings: 'wdth' 68, 'wght' 820;
+        font-size: clamp(32px, 5vw, 54px);
+        line-height: .96;
+        letter-spacing: -.01em;
+        text-transform: uppercase
+    }
+
+    .lede p {
+        margin-top: 13px;
+        font-size: 15.5px;
+        line-height: 1.55;
+        color: var(--ink-mid);
+        max-width: 56ch
+    }/* ---------- intake card ---------- */
+    .intake {
+        background: var(--sheet);
+        border: 1px solid var(--rule-strong);
+        border-radius: 4px;
+        box-shadow: 0 1px 0 var(--rule);
+        margin-bottom: clamp(24px, 3.5vw, 40px)
+    }
+
+    .intake-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 13px 18px;
+        border-bottom: 2px solid var(--ink)
+    }
+
+    .intake-head b {
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: .14em;
+        text-transform: uppercase
+    }
+
+    .live-cash {
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        color: var(--ink-mid)
+    }
+
+    .live-cash b {
+        color: var(--carbon);
+        font-weight: 600
+    }
+
+    .meta-row {
+        display: grid;
+        grid-template-columns: minmax(180px, 1fr) minmax(220px, 1.6fr) auto;
+        gap: 14px;
+        padding: 14px 18px;
+        border-bottom: 1px solid var(--rule);
+        align-items: end
+    }
+
+    @media (max-width: 860px) {
+        .meta-row {
+            grid-template-columns: 1fr
+        }
+    }
+
+    .f label {
+        display: block;
+        font-family: var(--mono);
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: .13em;
+        text-transform: uppercase;
+        color: var(--ink-mid);
+        margin-bottom: 6px
+    }
+
+    .shell {
+        border: 1px solid var(--rule-strong);
+        border-radius: 3px;
+        background: #fcfcfa;
+        transition: border-color .14s, box-shadow .14s
+    }
+
+    .shell:focus-within {
+        border-color: var(--carbon);
+        box-shadow: 0 0 0 2px var(--carbon-soft)
+    }
+
+    .shell input, .shell textarea {
+        display: block;
+        width: 100%;
+        padding: 9px 11px;
+        font-size: 14px
+    }
+
+    .shell textarea {
+        resize: vertical;
+        min-height: 42px;
+        font-family: var(--mono);
+        font-size: 12px;
+        line-height: 1.5
+    }
+
+    .modes {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px
+    }
+
+    .mode-btn {
+        border: 1px solid var(--rule-strong);
+        border-radius: 3px;
+        padding: 8px 11px;
+        font-family: var(--mono);
+        font-size: 10.5px;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        color: var(--ink-mid);
+        background: #fcfcfa;
+        transition: all .12s
+    }
+
+    .mode-btn:hover {
+        border-color: var(--ink);
+        color: var(--ink)
+    }
+
+    .mode-btn.on {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: var(--paper)
+    }/* ---------- item table ---------- */
+    .itable {
+        padding: 0 0 4px
+    }
+
+    .ithead {
+        display: grid;
+        grid-template-columns: minmax(0, 2.2fr) 70px 88px 64px 130px minmax(190px, 1.5fr) 86px 38px;
+        gap: 0;
+        padding: 9px 18px 8px;
+        border-bottom: 1px solid var(--rule);
+        font-family: var(--mono);
+        font-size: 9.5px;
+        font-weight: 600;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        color: var(--ink-soft)
+    }
+
+    .ithead span {
+        padding: 0 8px
+    }
+
+    .ithead span:first-child {
+        padding-left: 0
+    }
+
+    .irow {
+        display: grid;
+        grid-template-columns: minmax(0, 2.2fr) 70px 88px 64px 130px minmax(190px, 1.5fr) 86px 38px;
+        gap: 0;
+        padding: 7px 18px;
+        border-bottom: 1px solid var(--rule);
+        align-items: center
+    }
+
+    .irow:hover {
+        background: #fbfbf8
+    }
+
+    .cell {
+        padding: 0 8px;
+        min-width: 0
+    }
+
+    .cell:first-child {
+        padding-left: 0
+    }
+
+    .cell > label {
+        display: none
+    }
+
+    .cell input, .cell select {
+        width: 100%;
+        border: 1px solid transparent;
+        border-radius: 3px;
+        background: transparent;
+        padding: 7px 8px;
+        font-size: 13.5px;
+        transition: border-color .12s, background .12s
+    }
+
+    .cell input[type=number] {
+        font-family: var(--mono);
+        font-size: 12.5px
+    }
+
+    .cell select {
+        font-family: var(--mono);
+        font-size: 11.5px;
+        appearance: none;
+        -webkit-appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0l4 5 4-5z' fill='%238a8e91'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 8px center;
+        padding-right: 22px
+    }
+
+    .cell input:hover, .cell select:hover {
+        border-color: var(--rule)
+    }
+
+    .cell input:focus, .cell select:focus {
+        border-color: var(--carbon);
+        background: #fff;
+        box-shadow: 0 0 0 2px var(--carbon-soft)
+    }
+
+    .cell input::placeholder {
+        color: var(--ink-soft)
+    }
+
+    input[type=number]::-webkit-inner-spin-button {
+        display: none
+    }
+
+    input[type=number] {
+        -moz-appearance: textfield;
+        appearance: textfield
+    }
+
+    .fchips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px
+    }
+
+    .fchip {
+        border: 1px solid var(--rule-strong);
+        border-radius: 3px;
+        padding: 4px 7px;
+        font-family: var(--mono);
+        font-size: 9.5px;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        background: #fcfcfa;
+        transition: all .1s
+    }
+
+    .fchip:hover {
+        border-color: var(--ink);
+        color: var(--ink)
+    }
+
+    .fchip.on {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: var(--paper)
+    }
+
+    .fchip.on.warn {
+        background: var(--red);
+        border-color: var(--red)
+    }
+
+    .fchip.on.keep {
+        background: var(--carbon);
+        border-color: var(--carbon)
+    }
+
+    .rcash {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--ink-mid);
+        text-align: right;
+        white-space: nowrap
+    }
+
+    .rcash.hot {
+        color: var(--carbon);
+        font-weight: 600
+    }
+
+    .del {
+        width: 28px;
+        height: 28px;
+        border-radius: 3px;
+        color: var(--ink-soft);
+        font-size: 16px;
+        line-height: 1;
+        justify-self: end;
+        transition: all .12s
+    }
+
+    .del:hover {
+        background: var(--red-soft);
+        color: var(--red)
+    }
+
+    .itable-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 18px
+    }
+
+    .addrow {
+        border: 1px dashed var(--rule-strong);
+        border-radius: 3px;
+        padding: 9px 16px;
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        color: var(--ink-mid);
+        transition: all .12s
+    }
+
+    .addrow:hover {
+        border-style: solid;
+        border-color: var(--carbon);
+        color: var(--carbon)
+    }
+
+    .samples {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        flex-wrap: wrap
+    }
+
+    .samples span {
+        font-family: var(--mono);
+        font-size: 9.5px;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+        color: var(--ink-soft)
+    }
+
+    .samples button {
+        border: 1px dashed var(--rule-strong);
+        border-radius: 3px;
+        padding: 6px 10px;
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: .05em;
+        color: var(--ink-mid);
+        transition: all .12s
+    }
+
+    .samples button:hover {
+        border-style: solid;
+        border-color: var(--carbon);
+        color: var(--carbon)
+    }/* mobile rows -> cards */
+    @media (max-width: 860px) {
+        .ithead {
+            display: none
+        }
+
+        .irow {
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            padding: 14px 16px;
+            border: 1px solid var(--rule);
+            border-radius: 4px;
+            margin: 10px 14px;
+            background: #fcfcfb
+        }
+
+        .cell {
+            padding: 0
+        }
+
+        .cell > label {
+            display: block;
+            font-family: var(--mono);
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+            margin-bottom: 4px
+        }
+
+        .c-name {
+            grid-column: 1/-1
+        }
+
+        .c-flags {
+            grid-column: 1/-1
+        }
+
+        .cell input, .cell select {
+            border-color: var(--rule);
+            background: #fff
+        }
+
+        .rcash {
+            text-align: left;
+            align-self: end
+        }
+
+        .del {
+            justify-self: end;
+            align-self: end;
+            width: 34px;
+            height: 34px;
+            border: 1px solid var(--rule)
+        }
+
+        .irow:hover {
+            background: #fcfcfb
+        }
+    }/* ---------- action bar ---------- */
+    .actionbar {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        padding: 14px 18px;
+        border-top: 2px solid var(--ink);
+        background: #fbfbf8;
+        flex-wrap: wrap
+    }
+
+    .primary {
+        min-height: 46px;
+        padding: 0 26px;
+        background: var(--carbon);
+        color: #fff;
+        border-radius: 3px;
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+        transition: background .12s, transform .08s
+    }
+
+    .primary:hover {
+        background: #1b2b96
+    }
+
+    .primary:active {
+        transform: translateY(1px)
+    }
+
+    .primary[disabled] {
+        opacity: .55;
+        cursor: wait
+    }
+
+    .ghost {
+        min-height: 46px;
+        padding: 0 16px;
+        border: 1px solid var(--rule-strong);
+        border-radius: 3px;
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        color: var(--ink-mid);
+        transition: all .12s
+    }
+
+    .ghost:hover {
+        border-color: var(--ink);
+        color: var(--ink)
+    }
+
+    .statusline {
+        font-family: var(--mono);
+        font-size: 10.5px;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        margin-left: auto
+    }
+
+    .statusline.busy {
+        color: var(--carbon)
+    }
+
+    .statusline.busy::after {
+        content: '';
+        display: inline-block;
+        width: 10px;
+        animation: dots 1.1s steps(4, end) infinite
+    }
+
+    @keyframes dots {
+        0% {
+            content: ''
+        }
+
+        25% {
+            content: '.'
+        }
+
+        50% {
+            content: '..'
+        }
+
+        75% {
+            content: '...'
+        }
+    }/* ---------- output sheet ---------- */
+    .sheet {
+        background: var(--sheet);
+        border: 1px solid var(--rule-strong);
+        border-radius: 4px;
+        box-shadow: 0 1px 0 var(--rule);
+        overflow: hidden
+    }
+
+    .sheet-band {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 16px 20px 13px;
+        border-bottom: 2px solid var(--ink);
+        flex-wrap: wrap
+    }
+
+    .sheet-band h2 {
+        font-variation-settings: 'wdth' 70, 'wght' 830;
+        font-size: 21px;
+        letter-spacing: .01em;
+        text-transform: uppercase
+    }
+
+    .sheet-band h2 small {
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: .08em;
+        color: var(--ink-mid);
+        margin-left: 10px;
+        text-transform: none
+    }
+
+    .sheet-band time {
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        color: var(--ink-mid)
+    }
+
+    .sheet-meta {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        border-bottom: 1px solid var(--rule)
+    }
+
+    .m {
+        padding: 13px 16px;
+        border-right: 1px solid var(--rule);
+        min-width: 0
+    }
+
+    .m:last-child {
+        border-right: 0
+    }
+
+    .m span {
+        display: block;
+        font-family: var(--mono);
+        font-size: 9.5px;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        color: var(--ink-soft)
+    }
+
+    .m b {
+        display: block;
+        margin-top: 5px;
+        font-family: var(--mono);
+        font-size: 16px;
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis
+    }
+
+    .m.cash b {
+        color: var(--carbon)
+    }
+
+    @media (max-width: 640px) {
+        .sheet-meta {
+            grid-template-columns:1fr 1fr
+        }
+
+        .m:nth-child(2) {
+            border-right:0
+        }
+
+        .m:nth-child(-n + 2) {
+            border-bottom: 1px solid var(--rule)
+        }
+    }
+
+    .topmove {
+        padding: 18px 20px;
+        border-bottom: 1px solid var(--rule);
+        background: #fbfbf8
+    }
+
+    .topmove .eyebrow {
+        font-family: var(--mono);
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        color: var(--carbon);
+        margin-bottom: 8px
+    }
+
+    .topmove h3 {
+        font-variation-settings: 'wdth' 74, 'wght' 760;
+        font-size: clamp(20px, 2.6vw, 26px);
+        line-height: 1.05
+    }
+
+    .topmove p {
+        margin-top: 9px;
+        font-size: 14.5px;
+        line-height: 1.55;
+        color: var(--ink-mid);
+        max-width: 66ch
+    }
+
+    .rows {
+        list-style: none
+    }
+
+    .row {
+        display: grid;
+        grid-template-columns: 44px 92px minmax(0, 1fr) 64px;
+        border-bottom: 1px solid var(--rule);
+        align-items: start
+    }
+
+    .row:last-child {
+        border-bottom: 0
+    }
+
+    .row:hover {
+        background: #fafaf6
+    }
+
+    .row > * {
+        padding: 14px 12px
+    }
+
+    .rk {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--ink-soft);
+        padding-left: 20px;
+        padding-top: 17px
+    }
+
+    .stamp {
+        padding-top: 16px
+    }
+
+    .stamp i {
+        display: inline-block;
+        font-style: normal;
+        font-family: var(--mono);
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: .1em;
+        border: 1.5px solid var(--ink);
+        border-radius: 2px;
+        padding: 3px 7px;
+        text-transform: uppercase
+    }
+
+    .stamp i.t-clear, .stamp i.t-stop {
+        border-color: var(--red);
+        color: var(--red);
+        background: var(--red-soft)
+    }
+
+    .stamp i.t-protect {
+        border-color: var(--carbon);
+        color: var(--carbon);
+        background: var(--carbon-soft)
+    }
+
+    .body-cell {
+        min-width: 0
+    }
+
+    .row h4 {
+        font-size: 15px;
+        font-variation-settings: 'wdth' 92, 'wght' 640;
+        line-height: 1.3
+    }
+
+    .row .why {
+        margin-top: 5px;
+        font-size: 13px;
+        line-height: 1.5;
+        color: var(--ink-mid)
+    }
+
+    .row .next {
+        margin-top: 5px;
+        font-size: 13px;
+        line-height: 1.5
+    }
+
+    .row .next b {
+        font-family: var(--mono);
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        margin-right: 5px
+    }
+
+    .row .facts {
+        margin-top: 7px;
+        font-family: var(--mono);
+        font-size: 10.5px;
+        letter-spacing: .04em;
+        color: var(--ink-soft)
+    }
+
+    .sc {
+        font-family: var(--mono);
+        font-size: 11.5px;
+        color: var(--ink-soft);
+        text-align: right;
+        padding-right: 20px;
+        padding-top: 17px
+    }
+
+    @media (max-width: 640px) {
+        .row {
+            grid-template-columns:40px minmax(0, 1fr)
+        }
+
+        .stamp {
+            grid-column: 2;
+            padding-top: 0;
+            padding-bottom:0
+        }
+
+        .sc {
+            display:none
+        }
+
+        .rk {
+            padding-left: 14px
+        }
+    }
+
+    .sheet-foot {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 14px 20px;
+        border-top: 2px solid var(--ink);
+        background: #fbfbf8
+    }
+
+    .sheet-foot .primary {
+        min-height: 42px;
+        padding: 0 18px
+    }
+
+    .sheet-foot .ghost {
+        min-height: 42px
+    }
+
+    .empty {
+        padding: 48px 24px;
+        text-align: center
+    }
+
+    .empty .eyebrow {
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        color: var(--ink-soft)
+    }
+
+    .empty p {
+        margin-top: 10px;
+        font-size: 14.5px;
+        color: var(--ink-mid);
+        max-width: 46ch;
+        margin-left: auto;
+        margin-right: auto;
+        line-height: 1.55
+    }
+
+    .footer {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 24px clamp(16px, 4vw, 40px) 36px;
+        font-family: var(--mono);
+        font-size: 10.5px;
+        letter-spacing: .07em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        display: flex;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible {
+        outline: 2px solid var(--carbon);
+        outline-offset: 2px
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        * {
+            animation: none !important;
+            transition: none !important
+        }
+    }
+
+    @media print {
+        body {
+            background: #fff
+        }
+
+        .top, .lede, .intake, .footer, .sheet-foot {
+            display: none !important
+        }
+
+        .wrap {
+            padding: 0;
+            max-width: none
+        }
+
+        .sheet {
+            border: 0;
+            box-shadow: none;
+            border-radius: 0
+        }
+
+        .row {
+            break-inside: avoid
+        }
+
+        .row:hover {
+            background: none
+        }
+    }
+    </style>
+</head>
+<body>
+
+    <header class="top">
+        <div class="top-in">
+            <div class="wordmark">
+                Monday
+                <em>&nbsp;Sheet</em>
+            </div>
+            <div class="top-note">No POS export required · prices stay off the sheet</div>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <section class="lede">
+            <h1>Find the cash trapped on the shelf.</h1>
+            <p>Walk the store. Log each problem product — what it is, how many, what it cost, how long it's been sitting. Get back a ranked action sheet: clear, move, stop buying, protect. Print it, hand it to staff.</p>
+        </section>
+
+        <!-- ============ INTAKE ============ -->
+        <section class="intake" id="intake">
+            <div class="intake-head">
+                <b>Store walk</b>
+                <div class="live-cash">
+                    Cash on the table 
+                    <b id="liveCash">$0</b>
+                </div>
+            </div>
+
+            <div class="meta-row">
+                <div class="f">
+                    <label for="storeName">Store</label>
+                    <div class="shell">
+                        <input id="storeName" type="text" placeholder="Midway Liquor &amp; Market" autocomplete="off">
+                    </div>
+                </div>
+                <div class="f">
+                    <label for="notes">Conditions &amp; objective</label>
+                    <div class="shell">
+                        <textarea id="notes" rows="1" spellcheck="true" placeholder="Truck Tuesday, cooler tight, owner wants cash back without the store looking picked over.">Distributor truck Tuesday. Cooler space tight. Owner wants cash recovered without making the store look picked over.</textarea>
+                    </div>
+                </div>
+                <div class="f">
+                    <label>Walk mode</label>
+                    <div class="modes" id="modes">
+                        <button type="button" class="mode-btn on" data-mode="dead shelf">dead shelf</button>
+                        <button type="button" class="mode-btn" data-mode="liquor wall">liquor wall</button>
+                        <button type="button" class="mode-btn" data-mode="cooler">cooler</button>
+                        <button type="button" class="mode-btn" data-mode="full walk">full walk</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="itable">
+                <div class="ithead">
+                    <span>Item</span>
+                    <span>Qty</span>
+                    <span>Unit cost</span>
+                    <span>Wks</span>
+                    <span>Location</span>
+                    <span>Status</span>
+                    <span style="text-align:right">Cash</span>
+                    <span></span>
+                </div>
+                <div id="rowsHost"></div>
+                <div class="itable-foot">
+                    <button type="button" class="addrow" id="addRowBtn">+ Add item</button>
+                    <div class="samples">
+                        <span>Samples</span>
+                        <button type="button" data-sample="liquor">Liquor walk</button>
+                        <button type="button" data-sample="cooler">Cooler reset</button>
+                        <button type="button" data-sample="clear">Start blank</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actionbar">
+                <button class="primary" id="computeBtn" type="button">Build the sheet</button>
+                <button class="ghost" id="resetBtn" type="button">Reset walk</button>
+                <div class="statusline" id="statusline"></div>
+            </div>
+        </section>
+
+        <!-- ============ OUTPUT ============ -->
+        <section class="sheet" id="sheet" aria-live="polite">
+            <div class="sheet-band">
+                <h2>
+                    Monday Sheet
+                    <small id="bandStore"></small>
+                </h2>
+                <time id="weekOf"></time>
+            </div>
+            <div class="sheet-meta" id="sheetMeta" hidden>
+                <div class="m cash">
+                    <span>Cash exposed</span>
+                    <b id="cashMetric">$0</b>
+                </div>
+                <div class="m">
+                    <span>Actions</span>
+                    <b id="actionMetric">0</b>
+                </div>
+                <div class="m">
+                    <span>Mode</span>
+                    <b id="modeMetric">—</b>
+                </div>
+                <div class="m">
+                    <span>Ranked by</span>
+                    <b id="engineMetric">—</b>
+                </div>
+            </div>
+            <div class="topmove" id="topmove" hidden>
+                <div class="eyebrow">First move</div>
+                <h3 id="rName"></h3>
+                <p id="rBody"></p>
+            </div>
+            <ol class="rows" id="actionList">
+                <li class="empty">
+                    <div class="eyebrow">No sheet yet</div>
+                    <p>Log the walk above and build the sheet, or load a sample to see what comes back.</p>
+                </li>
+            </ol>
+            <div class="sheet-foot" id="sheetFoot" hidden>
+                <button class="primary" id="copyBtn" type="button">Copy sheet</button>
+                <button class="ghost" id="printBtn" type="button">Print</button>
+                <button class="ghost" id="newBtn" type="button">New walk</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <span>Monday Sheet</span>
+        <span>Built on the ARBITER coherence engine</span>
+    </footer>
+
+    <script>
+    const BASE = 'https://recast-reviver-outlook.ngrok-free.dev';
+    const $ = s => document.querySelector(s);
+    const $$ = s => Array.from(document.querySelectorAll(s));
+    let MODE = 'dead shelf',
+        lastSheet = null;
+
+    const LOCATIONS = ['shelf', 'eye level', 'end cap', 'cooler', 'back cooler', 'back room', 'register', 'top shelf'];
+    const FLAGS = [
+    {
+        key: 'slow',
+        label: 'slow',
+        cls: 'warn'
+    },
+    {
+        key: 'moving',
+        label: 'moving',
+        cls: 'keep'
+    },
+    {
+        key: 'reorder',
+        label: 'rebuy',
+        cls: 'warn'
+    },
+    {
+        key: 'protect',
+        label: 'protect',
+        cls: 'keep'
+    },
+    {
+        key: 'weekend',
+        label: 'wknd',
+        cls: ''
+    }
+    ];
+
+    const SAMPLES = {
+        liquor: {
+            store: '',
+            notes: 'Owner says tequila and vodka are bloated. Distributor pushed a case deal. Weekend traffic favors recognizable labels and cold RTDs.',
+            mode: 'liquor wall',
+            rows: [
+            {
+                name: 'Reposado tequila 750',
+                qty: 11,
+                cost: 28,
+                weeks: 7,
+                loc: 'eye level',
+                flags: ['slow']
+            },
+            {
+                name: 'Añejo tequila 750',
+                qty: 5,
+                cost: 39,
+                weeks: 9,
+                loc: 'top shelf',
+                flags: ['slow']
+            },
+            {
+                name: 'Flavored vodka 1L',
+                qty: 14,
+                cost: 12,
+                weeks: 6,
+                loc: 'shelf',
+                flags: ['slow', 'reorder']
+            },
+            {
+                name: 'Bourbon 750 private label',
+                qty: 8,
+                cost: 24,
+                weeks: 5,
+                loc: 'register',
+                flags: ['slow']
+            },
+            {
+                name: 'RTD margarita 4pk',
+                qty: 18,
+                cost: 9,
+                weeks: null,
+                loc: 'back cooler',
+                flags: ['weekend']
+            },
+            {
+                name: 'Imported stout 6pk',
+                qty: 9,
+                cost: 8,
+                weeks: null,
+                loc: 'cooler',
+                flags: ['slow']
+            }
+            ]
+        },
+        cooler: {
+            store: '',
+            notes: 'Cooler is crowded. Weather is warm. Staff can reset two shelves before Friday night.',
+            mode: 'cooler',
+            rows: [
+            {
+                name: 'RTD margarita 4pk',
+                qty: 18,
+                cost: 9,
+                weeks: null,
+                loc: 'back cooler',
+                flags: ['weekend']
+            },
+            {
+                name: 'Domestic lager 12pk',
+                qty: 24,
+                cost: 10,
+                weeks: null,
+                loc: 'cooler',
+                flags: ['moving', 'protect']
+            },
+            {
+                name: 'Imported stout 6pk',
+                qty: 9,
+                cost: 8,
+                weeks: null,
+                loc: 'cooler',
+                flags: ['slow']
+            },
+            {
+                name: 'Hard seltzer mixed 12pk',
+                qty: 13,
+                cost: 14,
+                weeks: null,
+                loc: 'cooler',
+                flags: ['moving']
+            },
+            {
+                name: 'Craft IPA 4pk',
+                qty: 7,
+                cost: 11,
+                weeks: 4,
+                loc: 'cooler',
+                flags: ['slow']
+            },
+            {
+                name: 'Ice 7lb',
+                qty: null,
+                cost: null,
+                weeks: null,
+                loc: 'cooler',
+                flags: ['protect', 'weekend', 'moving']
+            }
+            ]
+        }
+    };
+
+    function esc(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;'
+        }[c]));
+    }
+    function money(n) {
+        n = Number(n || 0);
+        return '$' + Math.round(n).toLocaleString();
+    }
+    function norm(s) {
+        return String(s || '').toLowerCase().replace(/[^a-z0-9$%.]+/g, ' ').trim();
+    }
+    function hashText(s) {
+        let h = 2166136261 >>> 0;
+        s = String(s || '');
+        for (let i = 0; i < s.length; i++) {
+            h ^= s.charCodeAt(i);
+            h = Math.imul(h, 16777619) >>> 0;
+        }
+        return h >>> 0;
+    }
+    function localScore(q, t, i) {
+        const qs = new Set(norm(q).split(/\s+/).filter(Boolean));
+        const ts = norm(t).split(/\s+/).filter(Boolean);
+        let hit = 0;
+        for (const w of ts) {
+            if (qs.has(w))
+                hit++;
+        }
+        const terms = ['dead', 'slow', 'clear', 'cash', 'cooler', 'reorder', 'margin', 'velocity', 'stop', 'move', 'protect'];
+        let boost = 0;
+        for (const w of terms) {
+            if (norm(q).includes(w) && norm(t).includes(w))
+                boost += .025;
+        }
+        return Math.min(.94, .46 + (hit / Math.max(12, ts.length)) * 1.8 + boost + (((hashText(t) + i) % 13) * .003));
+    }
+
+    // ======================= ROW EDITOR =======================
+    function rowEl(data) {
+        data = data || {};
+        const el = document.createElement('div');
+        el.className = 'irow';
+        el.innerHTML =
+        '<div class="cell c-name"><label>Item</label><input type="text" class="i-name" placeholder="Reposado tequila 750" autocomplete="off"></div>'
+        + '<div class="cell c-qty"><label>Qty</label><input type="number" class="i-qty" min="0" inputmode="numeric" placeholder="0"></div>'
+        + '<div class="cell c-cost"><label>Unit cost</label><input type="number" class="i-cost" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div>'
+        + '<div class="cell c-wks"><label>Weeks</label><input type="number" class="i-wks" min="0" inputmode="numeric" placeholder="–"></div>'
+        + '<div class="cell c-loc"><label>Location</label><select class="i-loc">' + LOCATIONS.map(l => '<option value="' + l + '">' + l + '</option>').join('') + '</select></div>'
+        + '<div class="cell c-flags"><label>Status</label><div class="fchips">' + FLAGS.map(f => '<button type="button" class="fchip ' + f.cls + '" data-flag="' + f.key + '">' + f.label + '</button>').join('') + '</div></div>'
+        + '<div class="cell c-cash"><label>Cash</label><span class="rcash">—</span></div>'
+        + '<button type="button" class="del" aria-label="Remove item">×</button>';
+        el.querySelector('.i-name').value = data.name || '';
+        if (data.qty != null)
+            el.querySelector('.i-qty').value = data.qty;
+        if (data.cost != null)
+            el.querySelector('.i-cost').value = data.cost;
+        if (data.weeks != null)
+            el.querySelector('.i-wks').value = data.weeks;
+        el.querySelector('.i-loc').value = data.loc || 'shelf';
+        (data.flags || []).forEach(k => {
+            const b = el.querySelector('[data-flag="' + k + '"]');
+            if (b)
+                b.classList.add('on');
+        });
+        el.addEventListener('input', () => updateCash(el));
+        el.querySelector('.fchips').addEventListener('click', e => {
+            const b = e.target.closest('.fchip');
+            if (!b)
+                return;
+            b.classList.toggle('on');
+            // mutual exclusion: slow vs moving
+            if (b.dataset.flag === 'slow' && b.classList.contains('on'))
+                el.querySelector('[data-flag="moving"]').classList.remove('on');
+            if (b.dataset.flag === 'moving' && b.classList.contains('on'))
+                el.querySelector('[data-flag="slow"]').classList.remove('on');
+        });
+        el.querySelector('.del').addEventListener('click', () => {
+            el.remove();
+            updateLiveTotal();
+            if (!$('#rowsHost').children.length)
+                addRow();
+        });
+        // Enter in last cell of last row adds a row
+        el.querySelector('.i-wks').addEventListener('keydown', e => {
+            if (e.key === 'Enter' && el === $('#rowsHost').lastElementChild) {
+                e.preventDefault();
+                addRow().querySelector('.i-name').focus();
+            }
+        });
+        updateCash(el);
+        return el;
+    }
+    function addRow(data) {
+        const el = rowEl(data);
+        $('#rowsHost').appendChild(el);
+        return el;
+    }
+    function rowData(el) {
+        const f = k => el.querySelector(k);
+        const num = k => {
+            const v = f(k).value.trim();
+            return v === '' ? null : Number(v);
+        };
+        return {
+            name: f('.i-name').value.trim(),
+            qty: num('.i-qty'),
+            cost: num('.i-cost'),
+            weeks: num('.i-wks'),
+            loc: f('.i-loc').value,
+            flags: $$('.fchip.on', el).map ? Array.from(el.querySelectorAll('.fchip.on')).map(b => b.dataset.flag) : []
+        };
+    }
+    function readRows() {
+        return Array.from($('#rowsHost').children).map(rowData).filter(r => r.name);
+    }
+    function updateCash(el) {
+        const d = rowData(el);
+        const cash = (d.qty && d.cost) ? d.qty * d.cost : 0;
+        const span = el.querySelector('.rcash');
+        span.textContent = cash ? money(cash) : '—';
+        span.classList.toggle('hot', cash >= 150);
+        updateLiveTotal();
+    }
+    function updateLiveTotal() {
+        const total = readRows().reduce((s, r) => s + ((r.qty && r.cost) ? r.qty * r.cost : 0), 0);
+        $('#liveCash').textContent = money(total);
+    }
+    function loadSample(k) {
+        if (k === 'clear') {
+            $('#rowsHost').innerHTML = '';
+            addRow();
+            updateLiveTotal();
+            return;
+        }
+        const s = SAMPLES[k];
+        if (!s)
+            return;
+        $('#rowsHost').innerHTML = '';
+        s.rows.forEach(r => addRow(r));
+        $('#notes').value = s.notes;
+        if (s.mode)
+            setMode(s.mode);
+        updateLiveTotal();
+        setStatus('Sample loaded — build the sheet', false);
+    }
+    function setMode(m) {
+        MODE = m;
+        $$('.mode-btn').forEach(x => x.classList.toggle('on', x.dataset.mode === m));
+    }
+
+    // ======================= ARBITER =======================
+    async function compare(query, candidates, topk) {
+        const r = await fetch(BASE.replace(/\/$/, '') + '/v1/compare', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                query,
+                candidates,
+                use_freq: true,
+                top_k: topk || candidates.length
+            })
+        });
+        if (!r.ok)
+            throw new Error('compare ' + r.status);
+        return r.json();
+    }
+    function rowsOf(d) {
+        return (d && (d.all || d.top)) || [];
+    }
+    function scoreOf(x) {
+        const n = Number((x && (x.score != null ? x.score : (x.coherence != null ? x.coherence : x.value))) || 0);
+        return isFinite(n) ? n : 0;
+    }
+
+    function recordOf(r) {
+        const bits = [r.name];
+        if (r.qty != null)
+            bits.push(r.qty + ' units');
+        if (r.cost != null)
+            bits.push('$' + r.cost + ' cost');
+        if (r.weeks != null)
+            bits.push(r.weeks + ' weeks');
+        bits.push(r.loc);
+        if (r.flags.length)
+            bits.push(r.flags.join(' '));
+        return bits.join(' | ');
+    }
+
+    function actionFor(item, mode, notes) {
+        const slow = item.flags.includes('slow') || ((item.weeks || 0) >= 4);
+        const moving = item.flags.includes('moving') || item.flags.includes('weekend');
+        const coolerLoc = /cooler/.test(item.loc) || /cooler/.test(mode);
+        const protect = item.flags.includes('protect');
+        const reorder = item.flags.includes('reorder');
+        const cash = (item.qty && item.cost) ? item.qty * item.cost : 0;
+        let type = 'MOVE',
+            title = '',
+            reason = '',
+            next = '';
+        if (protect && !slow) {
+            type = 'PROTECT';
+            title = 'Protect availability on ' + item.name;
+            reason = 'This line reads like a velocity item, not trapped cash. Do not sacrifice it for a cosmetic clean-up.';
+            next = 'Check count before the weekend rush and place the reorder before the delivery cutoff.';
+        }
+        else if (slow && reorder) {
+            type = 'STOP';
+            title = 'Stop buying ' + item.name + ' until shelf count breaks';
+            reason = 'Slow movement plus repeated buying creates the cleanest cash leak in the walk.';
+            next = 'Freeze reorder, mark the current count, and only reopen buying after visible sell-through.';
+        }
+        else if (slow && cash >= 120) {
+            type = 'CLEAR';
+            title = 'Clear ' + item.name + ' as the first cash recovery move';
+            reason = 'The item carries visible trapped cash and enough age to justify action without overthinking it.';
+            next = 'Move it to a deliberate clearance position or controlled bundle; avoid hiding it at eye level unchanged.';
+        }
+        else if (coolerLoc && slow) {
+            type = 'MOVE';
+            title = 'Pull ' + item.name + ' out of premium cold space';
+            reason = 'Cold space is too valuable for seasonal or stale inventory that is not earning its facing.';
+            next = 'Shift to warm shelf or a lower-velocity bay, then give the space to faster weekend items.';
+        }
+        else if (coolerLoc && moving) {
+            type = 'FACE';
+            title = 'Face ' + item.name + ' where weekend traffic can see it';
+            reason = 'The line belongs to a velocity path; poor placement is probably suppressing movement.';
+            next = 'Give it one clean front-facing row through the weekend, then review sell-through Monday.';
+        }
+        else if (slow) {
+            type = 'MARK';
+            title = 'Mark ' + item.name + ' for a seven-day sell-through test';
+            reason = 'It is slow enough to require intervention but not large enough to dominate the sheet.';
+            next = 'Set one visible placement change and decide Monday whether to clear or stop buying.';
+        }
+        else {
+            type = 'WATCH';
+            title = 'Watch ' + item.name + ' but do not make it the first move';
+            reason = 'The line does not show enough trapped-cash pressure compared with stronger candidates.';
+            next = 'Keep it visible, but spend labor on older and heavier inventory first.';
+        }
+        const candidate = type + ' — ' + title + '. ' + reason + ' Next: ' + next + ' Item record: ' + recordOf(item) + '. Mode: ' + mode + '. Store context: ' + notes + '.';
+        return {
+            item,
+            type,
+            title,
+            reason,
+            next,
+            candidate,
+            cash
+        };
+    }
+
+    function buildCandidates(notes, items, mode) {
+        const actions = [];
+        items.forEach(item => {
+            const cash = (item.qty && item.cost) ? item.qty * item.cost : 0;
+            actions.push(actionFor(item, mode, notes));
+            if (cash > 0 && (item.weeks || 0) >= 4) {
+                actions.push({
+                    item,
+                    type: 'BUNDLE',
+                    title: 'Bundle ' + item.name + ' without poisoning the main shelf',
+                    reason: 'The item has enough cash and age to deserve a controlled exit path.',
+                    next: 'Pair with a faster adjacent product or small sign; keep the discount isolated and intentional.',
+                    candidate: 'BUNDLE — Bundle ' + item.name + ' to unlock ' + money(cash) + ' without training the customer to wait for markdowns. Item record: ' + recordOf(item) + '. Context: ' + notes + '.',
+                    cash
+                });
+            }
+        });
+        if (!actions.length) {
+            actions.push({
+                item: null,
+                type: 'WALK',
+                title: 'Log the walk first',
+                reason: 'No inventory was entered, so the best move is to collect concrete shelf records before ranking.',
+                next: 'Add one row per problem product with quantity, cost, age, and location.',
+                candidate: 'Run a visible dead-shelf walk and collect quantity, cost, age, and location before ranking moves.',
+                cash: 0
+            });
+        }
+        return actions;
+    }
+
+    async function rankActions(query, actions) {
+        try {
+            const data = await compare(query, actions.map(a => a.candidate), Math.min(50, actions.length));
+            const rows = rowsOf(data);
+            const out = [];
+            rows.forEach(row => {
+                const text = typeof row === 'string' ? row : (row.text || row.candidate || row.value || '');
+                const idx = actions.findIndex(a => a.candidate === text);
+                if (idx >= 0)
+                    out.push({
+                        ...actions[idx],
+                        score: scoreOf(row)
+                    });
+            });
+            actions.forEach((a, i) => {
+                if (!out.find(x => x.candidate === a.candidate))
+                    out.push({
+                        ...a,
+                        score: localScore(query, a.candidate, i)
+                    });
+            });
+            return {
+                engine: 'ARBITER',
+                ranked: out.sort((a, b) => b.score - a.score)
+            };
+        } catch (e) {
+            return {
+                engine: 'local',
+                ranked: actions.map((a, i) => ({
+                    ...a,
+                    score: localScore(query, a.candidate, i)
+                })).sort((a, b) => b.score - a.score)
+            };
+        }
+    }
+
+    // ======================= OUTPUT =======================
+    function factsLine(a) {
+        const f = [];
+        if (a.item) {
+            if (a.item.qty != null)
+                f.push(a.item.qty + ' units');
+            if (a.item.cost != null)
+                f.push('$' + a.item.cost + ' cost');
+            if (a.item.weeks != null)
+                f.push(a.item.weeks + ' wk');
+            if (a.item.loc)
+                f.push(a.item.loc);
+            if (a.cash)
+                f.push(money(a.cash) + ' exposed');
+        }
+        return f.join(' · ');
+    }
+    function stampClass(t) {
+        t = String(t).toLowerCase();
+        if (t === 'clear' || t === 'stop')
+            return 't-' + t;
+        if (t === 'protect')
+            return 't-protect';
+        return '';
+    }
+
+    function renderSheet(sheet) {
+        lastSheet = sheet;
+        const top = sheet.ranked[0];
+        $('#sheetMeta').hidden = false;
+        $('#topmove').hidden = !top;
+        $('#sheetFoot').hidden = false;
+        $('#bandStore').textContent = sheet.store ? ('· ' + sheet.store) : '';
+        $('#cashMetric').textContent = money(sheet.cash);
+        $('#actionMetric').textContent = String(sheet.ranked.length);
+        $('#modeMetric').textContent = sheet.mode;
+        $('#engineMetric').textContent = sheet.engine;
+        if (top) {
+            $('#rName').textContent = top.title;
+            $('#rBody').textContent = top.reason + ' ' + top.next;
+        }
+        $('#actionList').innerHTML = sheet.ranked.slice(0, 50).map((a, i) =>
+        '<li class="row">'
+        + '<div class="rk">' + String(i + 1).padStart(2, '0') + '</div>'
+        + '<div class="stamp"><i class="' + stampClass(a.type) + '">' + esc(a.type) + '</i></div>'
+        + '<div class="body-cell"><h4>' + esc(a.title) + '</h4>'
+        + '<div class="why">' + esc(a.reason) + '</div>'
+        + '<div class="next"><b>Next</b>' + esc(a.next) + '</div>'
+        + (factsLine(a) ? '<div class="facts">' + esc(factsLine(a)) + '</div>' : '')
+        + '</div>'
+        + '<div class="sc">' + a.score.toFixed(3) + '</div>'
+        + '</li>'
+        ).join('');
+        setStatus('Sheet ready — ranked by ' + sheet.engine, false);
+        $('#sheet').scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+        });
+    }
+
+    function setStatus(t, busy) {
+        const el = $('#statusline');
+        el.textContent = t || '';
+        el.classList.toggle('busy', !!busy);
+    }
+
+    async function compute() {
+        const store = $('#storeName').value.trim();
+        const notes = $('#notes').value.trim();
+        const items = readRows();
+        const itemText = items.map(recordOf).join('\n');
+        const query = 'Store: ' + (store || 'unnamed') + '\nMode: ' + MODE + '\nConditions: ' + notes + '\nProblem inventory:\n' + itemText;
+        const actions = buildCandidates(notes, items, MODE);
+        const btn = $('#computeBtn');
+        btn.disabled = true;
+        setStatus('Ranking store actions', true);
+        const t0 = performance.now();
+        const ranked = await rankActions(query, actions);
+        if (performance.now() - t0 < 600)
+            await new Promise(r => setTimeout(r, 600 - (performance.now() - t0)));
+        btn.disabled = false;
+        const cash = items.reduce((s, r) => s + ((r.qty && r.cost) ? r.qty * r.cost : 0), 0);
+        renderSheet({
+            store,
+            query,
+            mode: MODE,
+            engine: ranked.engine,
+            cash,
+            ranked: ranked.ranked
+        });
+    }
+
+    function copySheet() {
+        if (!lastSheet)
+            return;
+        const lines = [];
+        const top = lastSheet.ranked[0];
+        lines.push('MONDAY SHEET — ' + $('#weekOf').textContent + (lastSheet.store ? (' — ' + lastSheet.store) : ''));
+        lines.push('Mode: ' + lastSheet.mode);
+        lines.push('Cash exposed: ' + money(lastSheet.cash));
+        lines.push('');
+        if (top) {
+            lines.push('FIRST MOVE');
+            lines.push(top.title);
+            lines.push(top.reason);
+            lines.push('Next: ' + top.next);
+            lines.push('');
+        }
+        lines.push('RANKED ACTIONS');
+        lastSheet.ranked.slice(0, 20).forEach((a, i) => {
+            lines.push('#' + (i + 1) + ' [' + a.type + '] ' + a.title);
+            lines.push('Reason: ' + a.reason);
+            lines.push('Next: ' + a.next);
+            if (factsLine(a))
+                lines.push(factsLine(a));
+            lines.push('');
+        });
+        const txt = lines.join('\n');
+        navigator.clipboard && navigator.clipboard.writeText(txt).then(() => flash('Copied')).catch(() => fallbackCopy(txt));
+    }
+    function fallbackCopy(txt) {
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+            document.execCommand('copy');
+            flash('Copied')
+        } catch (e) {}
+        ta.remove();
+    }
+    function flash(t) {
+        const b = $('#copyBtn'),
+            o = b.textContent;
+        b.textContent = t;
+        setTimeout(() => b.textContent = o, 1200);
+    }
+
+    function resetWalk() {
+        $('#storeName').value = '';
+        $('#notes').value = '';
+        $('#rowsHost').innerHTML = '';
+        addRow();
+        updateLiveTotal();
+        setStatus('', false);
+    }
+    function newWalk() {
+        $('#sheetMeta').hidden = true;
+        $('#topmove').hidden = true;
+        $('#sheetFoot').hidden = true;
+        lastSheet = null;
+        $('#actionList').innerHTML = '<li class="empty"><div class="eyebrow">No sheet yet</div><p>Log the walk above and build the sheet, or load a sample to see what comes back.</p></li>';
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+        $('#storeName').focus();
+    }
+    function nextMonday() {
+        const d = new Date();
+        const day = d.getDay();
+        const add = (8 - day) % 7 || 7;
+        const m = new Date(d);
+        m.setDate(d.getDate() + add);
+        return m.toLocaleDateString('en-US', {
+            month: 'short',
+            day: 'numeric',
+            year: 'numeric'
+        });
+    }
+    $('#weekOf').textContent = 'Week of Mon ' + nextMonday();
+
+    $('#computeBtn').addEventListener('click', compute);
+    $('#resetBtn').addEventListener('click', resetWalk);
+    $('#newBtn').addEventListener('click', newWalk);
+    $('#copyBtn').addEventListener('click', copySheet);
+    $('#printBtn').addEventListener('click', () => window.print());
+    $('#addRowBtn').addEventListener('click', () => {
+        addRow().querySelector('.i-name').focus();
+    });
+    $('#modes').addEventListener('click', e => {
+        const b = e.target.closest('.mode-btn');
+        if (!b)
+            return;
+        setMode(b.dataset.mode);
+    });
+    $$('[data-sample]').forEach(b => b.addEventListener('click', () => loadSample(b.dataset.sample)));
+
+    // boot: start with the liquor sample so a demo is one click from credible
+    loadSample('liquor');
+    setStatus('', false);
+    </script>
+</body>
+</html>
